@@ -1,8 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
   <title>Shree Ram Car Wash &amp; Service Point</title>
 
   <style>
@@ -15,18 +18,32 @@
     html, body {
       width: 100%;
       height: 100%;
+      min-height: 100%;
       overflow: hidden;
       font-family: Arial, sans-serif;
       background: #ffffff;
     }
 
+    body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+
     #appFrame {
       display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
+      width: 100vw;
       height: 100%;
+      height: 100vh;
       height: 100dvh;
       border: none;
       background: #ffffff;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     #loader {
@@ -56,46 +73,69 @@
         transform: rotate(360deg);
       }
     }
+
+    @media screen and (max-width: 768px) {
+      #appFrame {
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+      }
+    }
+
   </style>
 </head>
 
 <body>
+
+  <!-- LOADING SCREEN -->
+
   <div id="loader">
     <div class="spinner"></div>
     <span>Loading...</span>
   </div>
 
+  <!-- GOOGLE APPS SCRIPT -->
+
   <iframe
     id="appFrame"
-    title="Shree Ram Car Wash &amp; Service Point"
+    title="Shree Ram Car Wash & Service Point"
     allow="clipboard-read; clipboard-write"
-    allowfullscreen>
+    allowfullscreen
+    scrolling="yes">
   </iframe>
 
   <script>
-    // Add your complete Google Apps Script Web App URL here.
-    // Example: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
-    const APP_URL = "https://script.google.com/macros/s/AKfycbwOQwrPgIpsDwS-m4KzAlWsWfjXG_raP0StQ9qEE5qVZlEMytowQl51l-fAw1KRGPhd/exec";
+
+    // GOOGLE APPS SCRIPT URL - ADD ONLY HERE
+
+    const APP_URL = "https://script.google.com/macros/s/AKfycbzIgNDBDrJzPflhB1PyDWq-X04t-3lKBWYwVz053FnCMoqLF0WM2FCEZZMxtPe7aB2q/exec";
 
     const frame = document.getElementById("appFrame");
     const loader = document.getElementById("loader");
 
-    if (APP_URL.startsWith("https://script.google.com/macros/s/") &&
-        APP_URL.endsWith("/exec")) {
+    if (
+      APP_URL.startsWith("https://script.google.com/macros/s/") &&
+      APP_URL.endsWith("/exec")
+    ) {
 
-      frame.onload = function () {
+      frame.onload = function() {
         loader.style.display = "none";
       };
 
       frame.src = APP_URL + "?embedded=true";
 
-      setTimeout(function () {
+      setTimeout(function() {
         loader.style.display = "none";
       }, 10000);
 
     } else {
-      loader.innerHTML = "<span>Please add your complete Apps Script URL.</span>";
+
+      loader.innerHTML =
+        "<span>Please add your complete Apps Script URL.</span>";
+
     }
+
   </script>
+
 </body>
 </html>
