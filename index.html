@@ -4,9 +4,9 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Shree Ram Car Wash &amp; Service Point</title>
+  <title>Shree Ram Car Wash & Service Point</title>
 
   <style>
     * {
@@ -18,32 +18,22 @@
     html, body {
       width: 100%;
       height: 100%;
-      min-height: 100%;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
-      font-family: Arial, sans-serif;
       background: #ffffff;
     }
 
-    body {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-    }
-
     #appFrame {
-      display: block;
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      width: 100vw;
       height: 100%;
-      height: 100vh;
       height: 100dvh;
       border: none;
+      display: block;
       background: #ffffff;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
     }
 
     #loader {
@@ -53,9 +43,8 @@
       align-items: center;
       justify-content: center;
       background: #ffffff;
-      z-index: 10;
-      font-size: 16px;
-      color: #222222;
+      z-index: 9999;
+      font-family: Arial, sans-serif;
     }
 
     .spinner {
@@ -74,39 +63,26 @@
       }
     }
 
-    @media screen and (max-width: 768px) {
-      #appFrame {
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-      }
-    }
-
   </style>
 </head>
 
 <body>
-
-  <!-- LOADING SCREEN -->
 
   <div id="loader">
     <div class="spinner"></div>
     <span>Loading...</span>
   </div>
 
-  <!-- GOOGLE APPS SCRIPT -->
-
   <iframe
     id="appFrame"
     title="Shree Ram Car Wash & Service Point"
     allow="clipboard-read; clipboard-write"
-    allowfullscreen
-    scrolling="yes">
+    allowfullscreen>
   </iframe>
 
   <script>
 
-    // GOOGLE APPS SCRIPT URL - ADD ONLY HERE
+    // GOOGLE APPS SCRIPT URL - ONLY ONE PLACE
 
     const APP_URL = "https://script.google.com/macros/s/AKfycbzIgNDBDrJzPflhB1PyDWq-X04t-3lKBWYwVz053FnCMoqLF0WM2FCEZZMxtPe7aB2q/exec";
 
@@ -126,12 +102,11 @@
 
       setTimeout(function() {
         loader.style.display = "none";
-      }, 10000);
+      }, 15000);
 
     } else {
 
-      loader.innerHTML =
-        "<span>Please add your complete Apps Script URL.</span>";
+      loader.innerHTML = "Please Add Complete Apps Script URL";
 
     }
 
